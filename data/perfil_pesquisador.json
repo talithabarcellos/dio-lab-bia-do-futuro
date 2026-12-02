@@ -1,0 +1,117 @@
+[
+  {
+    "id": "u1",
+    "nome": "Ana Souza",
+    "nivel": "iniciante",
+    "formacao": "Graduanda em Biomedicina (iniciação científica)",
+    "area": "Microbiologia e expressão gênica",
+    "ensaio_principal": "qPCR (SYBR Green)",
+    "experiencia_qpcr": "Primeira corrida de qPCR sozinha",
+    "preferencias": {
+      "explicar_termos": true,
+      "detalhar_passo_a_passo": true
+    },
+    "experimento_atual": {
+      "titulo": "Expressão de um gene de cluster biossintético em Streptomyces sob limitação nutricional (dados fictícios)",
+      "organismo": "Streptomyces sp.",
+      "quimica": "SYBR Green",
+      "genes_alvo": [
+        "actII-ORF4"
+      ],
+      "genes_referencia": [
+        "hrdB",
+        "rpoB"
+      ],
+      "condicoes": [
+        "controle",
+        "estresse_nutricional"
+      ],
+      "replicas_biologicas": 2,
+      "replicas_tecnicas": 3
+    },
+    "protocolo": {
+      "protocolo_experimento": null,
+      "protocolo_laboratorio": null
+    }
+  },
+  {
+    "id": "u2",
+    "nome": "Carlos Mendes",
+    "nivel": "intermediario",
+    "formacao": "Técnico de laboratório",
+    "area": "Microbiologia e expressão gênica",
+    "ensaio_principal": "qPCR (SYBR Green)",
+    "experiencia_qpcr": "Executa corridas de rotina há 2 anos",
+    "preferencias": {
+      "explicar_termos": false,
+      "detalhar_passo_a_passo": false
+    },
+    "experimento_atual": {
+      "titulo": "Expressão de um gene de cluster biossintético em Streptomyces sob limitação nutricional (dados fictícios)",
+      "organismo": "Streptomyces sp.",
+      "quimica": "SYBR Green",
+      "genes_alvo": [
+        "actII-ORF4"
+      ],
+      "genes_referencia": [
+        "hrdB",
+        "rpoB"
+      ],
+      "condicoes": [
+        "controle",
+        "estresse_nutricional"
+      ],
+      "replicas_biologicas": 2,
+      "replicas_tecnicas": 3
+    },
+    "protocolo": {
+      "protocolo_experimento": null,
+      "protocolo_laboratorio": {
+        "nome": "POP-qPCR-03 (fictício)",
+        "limites": {
+          "dp_max_replicas": 0.3
+        }
+      }
+    }
+  },
+  {
+    "id": "u3",
+    "nome": "Dra. Helena Rocha",
+    "nivel": "avancado",
+    "formacao": "Pesquisadora, doutora em Microbiologia",
+    "area": "Microbiologia e expressão gênica",
+    "ensaio_principal": "qPCR (SYBR Green)",
+    "experiencia_qpcr": "Mais de 10 anos de experiência com qPCR",
+    "preferencias": {
+      "explicar_termos": false,
+      "detalhar_passo_a_passo": false
+    },
+    "experimento_atual": {
+      "titulo": "Expressão de um gene de cluster biossintético em Streptomyces sob limitação nutricional (dados fictícios)",
+      "organismo": "Streptomyces sp.",
+      "quimica": "SYBR Green",
+      "genes_alvo": [
+        "actII-ORF4"
+      ],
+      "genes_referencia": [
+        "hrdB",
+        "rpoB"
+      ],
+      "condicoes": [
+        "controle",
+        "estresse_nutricional"
+      ],
+      "replicas_biologicas": 2,
+      "replicas_tecnicas": 3
+    },
+    "protocolo": {
+      "protocolo_experimento": {
+        "nome": "Protocolo do experimento de estresse nutricional (fictício)",
+        "limites": {
+          "dp_max_replicas": 0.15
+        }
+      },
+      "protocolo_laboratorio": null
+    }
+  }
+]

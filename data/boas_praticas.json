@@ -1,0 +1,312 @@
+{
+  "versao": "0.1",
+  "aviso": "Valores de referência retirados da literatura e de materiais técnicos, listados em 'fontes'. Os limites variam entre laboratórios e devem ser confirmados no protocolo de quem usa. Projeto educacional, com dados fictícios.",
+  "nota_regras_praticas": "Regras marcadas com regra_pratica=true são regras práticas descritas na literatura, e não normas. Elas podem e devem ser alteradas para a realidade do laboratório ou do experimento, via protocolo cadastrado no perfil.",
+  "hierarquia_de_limites": {
+    "descricao": "Quando mais de uma origem define o mesmo limite, vale a mais específica. O agente sempre informa qual origem foi usada.",
+    "ordem": [
+      "protocolo_experimento",
+      "protocolo_laboratorio",
+      "referencia_literatura"
+    ],
+    "observacao": "Os valores deste arquivo são a referência da literatura. Protocolos do laboratório ou do experimento ficam no perfil do usuário e substituem esses valores. Limites informados apenas no chat não são verificados."
+  },
+  "fontes": [
+    {
+      "id": 1,
+      "titulo": "Bustin et al. MIQE Guidelines (2009), Clinical Chemistry 55(4):611-622",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19246619/"
+    },
+    {
+      "id": 2,
+      "titulo": "NEB, FAQ: Why do I see amplification curves in my NTC samples?",
+      "url": "https://www.neb.com/en/faqs/why-do-i-see-amplification-curves-in-my-ntc-samples"
+    },
+    {
+      "id": 3,
+      "titulo": "The Ultimate qPCR Assay Design Guide (Lafayette College)",
+      "url": "https://biology.lafayette.edu/wp-content/uploads/sites/77/2021/11/The-Ultimate-qPCR-Assay-Design-Guide.pdf"
+    },
+    {
+      "id": 4,
+      "titulo": "Bio-Rad, validação de primers, melt curve e genes de referência",
+      "url": "https://www.bio-rad.com/sites/default/files/2022-04/qPCR-article-figures-2-sided.pdf"
+    },
+    {
+      "id": 5,
+      "titulo": "Barrick Lab, Reference Gene qPCR",
+      "url": "https://barricklab.org/twiki/bin/view/Lab/RefGeneqPCR"
+    },
+    {
+      "id": 6,
+      "titulo": "Bitesize Bio, qPCR data analysis",
+      "url": "https://bitesizebio.com/87931/qpcr-analysis/"
+    },
+    {
+      "id": 7,
+      "titulo": "Bustin et al. MIQE 2.0 (2025), Clinical Chemistry 71(6):634-651",
+      "url": "https://pure.amsterdamumc.nl/ws/files/172243169/Miqe-20.pdf"
+    },
+    {
+      "id": 8,
+      "titulo": "JoVE (2016), descritores da curva padrão",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4927785/table/d36e1070"
+    },
+    {
+      "id": 9,
+      "titulo": "abm, Tips for successful PCR and troubleshooting PCR/qPCR",
+      "url": "https://info.abmgood.com/polymerase-chain-reaction-pcr-qpcr-troubleshooting"
+    },
+    {
+      "id": 10,
+      "titulo": "CASRAI, MIQE guidelines qPCR reporting checklist",
+      "url": "https://casrai.org/guides/miqe-guidelines-qpcr-reporting-checklist"
+    },
+    {
+      "id": 11,
+      "titulo": "de Ronde et al. (2017), Practical data handling pipeline improves performance of qPCR-based circulating miRNA measurements. RNA 23(5):811-821",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5393188"
+    }
+  ],
+  "regras_triagem": [
+    {
+      "id": "R01",
+      "titulo": "Controle sem molde (NTC)",
+      "descricao": "O NTC deve estar presente para cada gene e não deve amplificar.",
+      "parametro": {
+        "nome": "amplificacao_ntc",
+        "criterio": "qualquer amplificação gera alerta"
+      },
+      "criticidade": "alta",
+      "acao_sugerida": "Suspeitar de contaminação (reagentes, ponteiras, bancada). Repetir a corrida com reagentes novos e conferir a curva de melting do NTC.",
+      "fonte_ids": [
+        2,
+        3
+      ],
+      "observacao": "Não foi encontrado um valor de Cq de corte confiável para o NTC, então o agente apenas sinaliza amplificação e não usa número.",
+      "nota": "Não há Cq de corte validado para o NTC na base. O Cq 35 citado na fonte 11 trata de quantificação confiável com pouco molde, e não de contaminação; por isso não serve para descartar um alerta de NTC."
+    },
+    {
+      "id": "R02",
+      "titulo": "Variação entre réplicas técnicas",
+      "descricao": "O desvio-padrão e a diferença entre réplicas técnicas devem ser baixos.",
+      "parametro": {
+        "dp_max_replicas": {
+          "valor": 0.2,
+          "unidade": "Cq",
+          "ajustavel": true
+        },
+        "diferenca_max_replicas": {
+          "valor": 0.5,
+          "unidade": "Cq",
+          "ajustavel": true,
+          "valido_para": "Cq médio até cerca de 28; acima disso a faixa aceitável aumenta (Tabela 1 do artigo 11)"
+        }
+      },
+      "criticidade": "media",
+      "acao_sugerida": "Conferir pipetagem e homogeneização. Se uma réplica destoa das outras, avaliar repetir a amostra.",
+      "fonte_ids": [
+        5,
+        6,
+        11
+      ],
+      "observacao": "Regra prática, ajustável à realidade do laboratório. Não existe valor único universal. O DP de 0,2 vem de materiais técnicos (fontes 5 e 6). A diferença máxima de 0,5 Cq entre réplicas é uma regra prática citada no artigo 11 (que a atribui a Nolan et al., 2006), com faixa maior para Cq médio alto e eficiência baixa. O artigo trata de miRNA circulante, com pouco molde.",
+      "regra_pratica": true
+    },
+    {
+      "id": "R03",
+      "titulo": "Réplicas concordantes",
+      "descricao": "Em triplicata, as réplicas devem concordar entre si. Se duas estão dentro da faixa aceitável e a terceira é discrepante (ou não amplificou), usam-se as duas concordantes e o fato é sinalizado como informativo. Se nenhuma concorda, não há resultado confiável para o grupo.",
+      "parametro": {
+        "min_replicas_concordantes": 2,
+        "de": 3,
+        "informativo_se_igual_a": 2
+      },
+      "criticidade": "alta (sem réplicas concordantes) ou informativo (2 de 3 concordantes)",
+      "acao_sugerida": "Com 2 de 3 concordantes: usar as duas, descartar a discrepante e anotar no caderno. Sem concordância: repetir a amostra. Conferir pipetagem e o poço sem amplificação.",
+      "fonte_ids": [
+        11
+      ],
+      "observacao": "Regra prática descrita no artigo 11 (fluxograma da Fig. 3), ajustável à realidade do laboratório. O artigo trata de miRNA circulante, com pouco molde. A lógica das réplicas é geral, mas a faixa aceitável depende do Cq médio e da eficiência.",
+      "regra_pratica": true
+    },
+    {
+      "id": "R04",
+      "titulo": "Eficiência da reação",
+      "descricao": "A eficiência calculada pela curva padrão deve estar na faixa aceitável.",
+      "parametro": {
+        "nome": "eficiencia_pct",
+        "min": 90,
+        "max": 110
+      },
+      "criticidade": "alta",
+      "acao_sugerida": "Revisar o desenho e a concentração dos primers, a diluição da curva e possíveis inibidores. Não usar esse gene em cálculos de expressão relativa sem corrigir ou validar.",
+      "fonte_ids": [
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "id": "R05",
+      "titulo": "Linearidade da curva padrão (R²)",
+      "descricao": "O R² da curva padrão deve indicar boa linearidade.",
+      "parametro": {
+        "nome": "r2_min",
+        "valor": 0.98
+      },
+      "criticidade": "media",
+      "acao_sugerida": "Conferir as diluições seriadas e a pipetagem da curva.",
+      "fonte_ids": [
+        3,
+        8
+      ],
+      "observacao": "Um dos materiais considera R² entre 0,98 e 0,99 aceitável, e o ideal é próximo de 1."
+    },
+    {
+      "id": "R06",
+      "titulo": "Especificidade pela curva de melting",
+      "descricao": "A curva de melting deve apresentar pico único. Dímeros de primer fundem em temperatura mais baixa.",
+      "parametro": {
+        "nome": "picos_melt_esperados",
+        "valor": 1
+      },
+      "criticidade": "media",
+      "acao_sugerida": "Suspeitar de dímero de primer ou produto inespecífico. Se só uma das 3 réplicas tem pico anômalo, uma prática descrita na literatura é descartar essa réplica e seguir com as outras duas. Considerar ajustar a temperatura de anelamento ou a concentração dos primers.",
+      "fonte_ids": [
+        2,
+        4,
+        9,
+        11
+      ]
+    },
+    {
+      "id": "R07",
+      "titulo": "Número de genes de referência",
+      "descricao": "Usar pelo menos 2 genes de referência validados.",
+      "parametro": {
+        "nome": "min_genes_referencia",
+        "valor": 2
+      },
+      "criticidade": "media",
+      "acao_sugerida": "Incluir um segundo gene de referência estável antes de normalizar.",
+      "fonte_ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "R08",
+      "titulo": "Estabilidade do gene de referência",
+      "descricao": "O Cq do gene de referência deve variar pouco entre amostras e condições.",
+      "parametro": {
+        "nome": "dp_max_entre_amostras",
+        "valor": 0.5,
+        "unidade": "Cq",
+        "ajustavel": true
+      },
+      "criticidade": "alta",
+      "acao_sugerida": "Evitar normalizar por esse gene. Validar outros candidatos de referência para as condições do experimento.",
+      "fonte_ids": [
+        5
+      ],
+      "observacao": "A fonte indica preferencialmente DP abaixo de 0,5 entre réplicas biológicas. Aplicamos o critério ao conjunto das amostras do gene.",
+      "regra_pratica": true
+    }
+  ],
+  "boas_praticas": [
+    {
+      "id": "B01",
+      "categoria": "bancada",
+      "titulo": "Prevenção de contaminação",
+      "descricao": "Usar luvas, trabalhar em área dedicada a qPCR, usar pipetas dedicadas, ponteiras com filtro, água grau PCR e alíquotas de uso único dos componentes.",
+      "fonte_ids": [
+        3
+      ]
+    },
+    {
+      "id": "B02",
+      "categoria": "controles",
+      "titulo": "Controles em cada corrida",
+      "descricao": "Incluir NTC e, em ensaios com RT, o controle sem transcriptase reversa para detectar DNA genômico residual.",
+      "fonte_ids": [
+        3
+      ]
+    },
+    {
+      "id": "B03",
+      "categoria": "preparo",
+      "titulo": "Integridade do RNA",
+      "descricao": "Verificar a integridade do RNA com um método de avaliação de qualidade antes da qPCR.",
+      "fonte_ids": [
+        3
+      ]
+    },
+    {
+      "id": "B04",
+      "categoria": "validacao",
+      "titulo": "Curva padrão",
+      "descricao": "Determinar a eficiência com uma curva padrão que cubra cerca de 5 ordens de grandeza (diluições seriadas) e rodar em triplicata.",
+      "fonte_ids": [
+        3
+      ]
+    },
+    {
+      "id": "B05",
+      "categoria": "validacao",
+      "titulo": "Validação de genes de referência",
+      "descricao": "Genes de referência devem ser validados antes do uso, pois podem variar entre sistemas e condições.",
+      "fonte_ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "B06",
+      "categoria": "registro",
+      "titulo": "Réplicas técnicas e biológicas",
+      "descricao": "Registrar e reportar réplicas técnicas e biológicas separadamente, sem misturá-las.",
+      "fonte_ids": [
+        10
+      ]
+    },
+    {
+      "id": "B07",
+      "categoria": "registro",
+      "titulo": "Eficiência e R² junto com o resultado",
+      "descricao": "Reportar a eficiência e o R² do ensaio junto com qualquer valor de expressão relativa, pois sem eles a validade do cálculo não pode ser avaliada.",
+      "fonte_ids": [
+        10
+      ]
+    },
+    {
+      "id": "B08",
+      "categoria": "registro",
+      "titulo": "Dados brutos",
+      "descricao": "Guardar e exportar os dados brutos da corrida para permitir reanálise.",
+      "fonte_ids": [
+        7
+      ]
+    },
+    {
+      "id": "B09",
+      "categoria": "armazenamento",
+      "titulo": "cDNA diluído",
+      "descricao": "Uma prática descrita por um laboratório é guardar o cDNA já diluído a 4 °C para evitar problemas de congelamento e descongelamento.",
+      "fonte_ids": [
+        5
+      ],
+      "observacao": "Prática de um laboratório específico. Confirmar no protocolo de quem usa."
+    }
+  ],
+  "glossario": {
+    "Cq (ou Ct)": "Ciclo em que a curva de amplificação cruza o limiar de fluorescência. Quanto menor, mais molde havia na amostra. O padrão MIQE usa o termo Cq.",
+    "NTC": "Controle sem molde. Reação sem amostra, que serve para detectar contaminação.",
+    "Réplica técnica": "Repetição da mesma amostra em poços diferentes. Mede a precisão da pipetagem.",
+    "Réplica biológica": "Amostras independentes (por exemplo, culturas diferentes). Mede a variação biológica.",
+    "Curva de melting": "Etapa final do SYBR Green que mostra a temperatura de fusão do produto. Um pico único sugere um único produto.",
+    "Eficiência": "Medida de quanto o produto dobra a cada ciclo. Em 100%, dobra exatamente.",
+    "R²": "Medida de quão bem os pontos da curva padrão se alinham em uma reta.",
+    "Gene de referência": "Gene usado para normalizar a expressão. Precisa ser estável entre as condições."
+  }
+}

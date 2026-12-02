@@ -1,6 +1,8 @@
-data,canal,tema,resumo,resolvido
-2025-09-15,chat,CDB,Cliente perguntou sobre rentabilidade e prazos,sim
-2025-09-22,telefone,Problema no app,Erro ao visualizar extrato foi corrigido,sim
-2025-10-01,chat,Tesouro Selic,Cliente pediu explicação sobre o funcionamento do Tesouro Direto,sim
-2025-10-12,chat,Metas financeiras,Cliente acompanhou o progresso da reserva de emergência,sim
-2025-10-25,email,Atualização cadastral,Cliente atualizou e-mail e telefone,sim
+data,usuario_id,canal,tema,resumo,resolvido
+2026-09-14,u1,chat,Termos de qPCR,Usuária pediu explicação sobre o que é Cq e o que é NTC,sim
+2026-09-28,u1,chat,Preparo da corrida,Usuária tirou dúvidas sobre cuidados para evitar contaminação na bancada,sim
+2026-10-05,u2,chat,Curva padrão,Usuário perguntou como montar as diluições seriadas da curva,sim
+2026-10-19,u1,chat,Réplicas,Usuária perguntou por que as réplicas deram valores diferentes,sim
+2026-10-26,u3,chat,Genes de referência,Usuária consultou critérios para validar genes de referência,sim
+2026-11-09,u2,chat,Curva de melting,Usuário relatou dois picos na curva de melting e pediu orientação,nao
+2026-11-16,u1,chat,Registro,Usuária perguntou o que registrar no caderno de laboratório após a corrida,sim

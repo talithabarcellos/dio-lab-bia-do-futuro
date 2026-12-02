@@ -1,149 +1,107 @@
-# 🤖 Agente Financeiro Inteligente com IA Generativa
+# 🧬 Bertha: Assistente de Triagem de Dados de qPCR e Boas Práticas de Laboratório
 
-## Contexto
+Projeto do desafio **"Construa Seu Assistente Virtual Com Inteligência Artificial"** (DIO), adaptado da proposta financeira para a área de **biomedicina**.
 
-Os assistentes virtuais no setor financeiro estão evoluindo de simples chatbots reativos para **agentes inteligentes e proativos**. Neste desafio, você vai idealizar e prototipar um agente financeiro que utiliza IA Generativa para:
+A Bertha, nomeada em homenagem a **Bertha Lutz** (zoóloga e pioneira da ciência brasileira), é um agente que **analisa dados de qPCR de forma proativa**, aponta problemas de qualidade e orienta boas práticas de bancada, com linguagem adaptada ao nível de quem usa.
 
-- **Antecipar necessidades** ao invés de apenas responder perguntas
-- **Personalizar** sugestões com base no contexto de cada cliente
-- **Cocriar soluções** financeiras de forma consultiva
-- **Garantir segurança** e confiabilidade nas respostas (anti-alucinação)
+> ⚠️ Projeto educacional. Usa **apenas dados fictícios**. Não substitui a análise do pesquisador responsável nem o protocolo do laboratório.
 
-> [!TIP]
-> Na pasta [`examples/`](./examples/) você encontra referências de implementação para cada etapa deste desafio.
+## O que a Bertha faz
 
----
+1. **Triagem dos dados:** controles (NTC), variação entre réplicas, eficiência, curva de melting, genes de referência e dados faltantes.
+2. **Boas práticas:** consulta uma base curada (preparo, contaminação, armazenamento, registro).
+3. **Próximo passo:** sugere o que revisar ou repetir, **sem concluir o resultado biológico**.
+4. **Personalização:** adapta tom e profundidade ao nível do usuário (iniciante, intermediário, avançado), definido no perfil.
 
-## O Que Você Deve Entregar
+### Princípio central de segurança
 
-### 1. Documentação do Agente
+Os **cálculos são feitos em Python**, e o **LLM apenas interpreta e explica** os resultados. Cada alerta cita a regra e a fonte da base de conhecimento. Quando não sabe, a Bertha admite e redireciona.
 
-Defina **o que** seu agente faz e **como** ele funciona:
-
-- **Caso de Uso:** Qual problema financeiro ele resolve? (ex: consultoria de investimentos, planejamento de metas, alertas de gastos)
-- **Persona e Tom de Voz:** Como o agente se comporta e se comunica?
-- **Arquitetura:** Fluxo de dados e integração com a base de conhecimento
-- **Segurança:** Como evitar alucinações e garantir respostas confiáveis?
-
-📄 **Template:** [`docs/01-documentacao-agente.md`](./docs/01-documentacao-agente.md)
-
----
-
-### 2. Base de Conhecimento
-
-Utilize os **dados mockados** disponíveis na pasta [`data/`](./data/) para alimentar seu agente:
-
-| Arquivo | Formato | Descrição |
-|---------|---------|-----------|
-| `transacoes.csv` | CSV | Histórico de transações do cliente |
-| `historico_atendimento.csv` | CSV | Histórico de atendimentos anteriores |
-| `perfil_investidor.json` | JSON | Perfil e preferências do cliente |
-| `produtos_financeiros.json` | JSON | Produtos e serviços disponíveis |
-
-Você pode adaptar ou expandir esses dados conforme seu caso de uso.
-
-📄 **Template:** [`docs/02-base-conhecimento.md`](./docs/02-base-conhecimento.md)
-
----
-
-### 3. Prompts do Agente
-
-Documente os prompts que definem o comportamento do seu agente:
-
-- **System Prompt:** Instruções gerais de comportamento e restrições
-- **Exemplos de Interação:** Cenários de uso com entrada e saída esperada
-- **Tratamento de Edge Cases:** Como o agente lida com situações limite
-
-📄 **Template:** [`docs/03-prompts.md`](./docs/03-prompts.md)
-
----
-
-### 4. Aplicação Funcional
-
-Desenvolva um **protótipo funcional** do seu agente:
-
-- Chatbot interativo (sugestão: Streamlit, Gradio ou similar)
-- Integração com LLM (via API ou modelo local)
-- Conexão com a base de conhecimento
-
-📁 **Pasta:** [`src/`](./src/)
-
----
-
-### 5. Avaliação e Métricas
-
-Descreva como você avalia a qualidade do seu agente:
-
-**Métricas Sugeridas:**
-- Precisão/assertividade das respostas
-- Taxa de respostas seguras (sem alucinações)
-- Coerência com o perfil do cliente
-
-📄 **Template:** [`docs/04-metricas.md`](./docs/04-metricas.md)
-
----
-
-### 6. Pitch
-
-Grave um **pitch de 3 minutos** (estilo elevador) apresentando:
-
-- Qual problema seu agente resolve?
-- Como ele funciona na prática?
-- Por que essa solução é inovadora?
-
-📄 **Template:** [`docs/05-pitch.md`](./docs/05-pitch.md)
-
----
-
-## Ferramentas Sugeridas
-
-Todas as ferramentas abaixo possuem versões gratuitas:
-
-| Categoria | Ferramentas |
-|-----------|-------------|
-| **LLMs** | [ChatGPT](https://chat.openai.com/), [Copilot](https://copilot.microsoft.com/), [Gemini](https://gemini.google.com/), [Claude](https://claude.ai/), [Ollama](https://ollama.ai/) |
-| **Desenvolvimento** | [Streamlit](https://streamlit.io/), [Gradio](https://www.gradio.app/), [Google Colab](https://colab.research.google.com/) |
-| **Orquestração** | [LangChain](https://www.langchain.com/), [LangFlow](https://www.langflow.org/), [CrewAI](https://www.crewai.com/) |
-| **Diagramas** | [Mermaid](https://mermaid.js.org/), [Draw.io](https://app.diagrams.net/), [Excalidraw](https://excalidraw.com/) |
-
----
-
-## Estrutura do Repositório
+## Estrutura do repositório
 
 ```
-📁 lab-agente-financeiro/
-│
-├── 📄 README.md
-│
-├── 📁 data/                          # Dados mockados para o agente
-│   ├── historico_atendimento.csv     # Histórico de atendimentos (CSV)
-│   ├── perfil_investidor.json        # Perfil do cliente (JSON)
-│   ├── produtos_financeiros.json     # Produtos disponíveis (JSON)
-│   └── transacoes.csv                # Histórico de transações (CSV)
-│
-├── 📁 docs/                          # Documentação do projeto
-│   ├── 01-documentacao-agente.md     # Caso de uso e arquitetura
-│   ├── 02-base-conhecimento.md       # Estratégia de dados
-│   ├── 03-prompts.md                 # Engenharia de prompts
-│   ├── 04-metricas.md                # Avaliação e métricas
-│   └── 05-pitch.md                   # Roteiro do pitch
-│
-├── 📁 src/                           # Código da aplicação
-│   └── app.py                        # (exemplo de estrutura)
-│
-├── 📁 assets/                        # Imagens e diagramas
-│   └── ...
-│
-└── 📁 examples/                      # Referências e exemplos
-    └── README.md
+assistente-virtual-ia/
+├── README.md
+├── app.py             # interface Streamlit (conversa, triagem e fontes)
+├── requirements.txt
+├── .env.example       # modelo para as chaves de API (o .env nunca vai para o GitHub)
+├── data/              # dados fictícios (perfil, boas práticas, resultados e curva padrão de qPCR, histórico)
+├── docs/              # documentação dos 6 passos e análise dos testes
+├── src/               # triagem.py (regras em Python), contexto.py, agente.py (LLM), system_prompt.txt
+└── testes/            # test_triagem.py, prompts prontos para outras IAs e respostas brutas dos testes (resultados-brutos/)
 ```
 
----
+## Como rodar
 
-## Dicas Finais
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # preencha só a chave do provedor que for usar (opcional)
+streamlit run app.py
+```
 
-1. **Comece pelo prompt:** Um bom system prompt é a base de um agente eficaz
-2. **Use os dados mockados:** Eles garantem consistência e evitam problemas com dados sensíveis
-3. **Foque na segurança:** No setor financeiro, evitar alucinações é crítico
-4. **Teste cenários reais:** Simule perguntas que um cliente faria de verdade
-5. **Seja direto no pitch:** 3 minutos passam rápido, vá ao ponto
+**Modelo local (Ollama): melhoria futura.** O app já tem o provedor "Ollama (local)", mas ele **não foi testado com um modelo real**. O prompt completo (regras + contexto) tem milhares de tokens, o que pesa em modelos locais pequenos e em versões gratuitas de IAs. A evolução prevista é uma versão compacta do prompt e do contexto, e repetir os testes de segurança com o modelo local.
+
+**Sem chave de API (modo usado nesta entrega):** o app abre em **modo demonstração**. Ele mostra a triagem calculada em Python (alertas, regra, limite, origem e fonte) e traz, na aba Conversa, o **prompt pronto** do usuário escolhido. Para conversar com a Bertha, copie esse prompt e cole como primeira mensagem em um chat como Gemini ou ChatGPT, em uma conversa nova. Foi assim que os testes das rodadas 1 e 2 foram feitos. Os mesmos prompts estão em `testes/prompt_pronto_*.txt`.
+
+**Com chave de API (opcional, não testado com um modelo real):** informe a chave de Gemini, Claude ou OpenAI na barra lateral (ou no `.env`) e a Bertha conversa dentro do app. O nome do modelo é editável, caso o padrão tenha sido atualizado pelo provedor.
+
+Testes sem custo e sem chave: `python testes/test_triagem.py` (confere a triagem contra os problemas plantados nos dados).
+
+## Como o app funciona
+
+1. `src/triagem.py` aplica as regras R01 a R08 aos CSVs (Python/pandas), respeitando a hierarquia protocolo do experimento > protocolo do laboratório > literatura.
+2. `src/contexto.py` monta o contexto (perfil, alertas com origem do limite, legenda das regras, glossário, histórico só do próprio usuário) e o junta ao `src/system_prompt.txt`.
+3. `src/agente.py` envia o prompt e o histórico ao modelo. O modelo só explica os resultados, não calcula.
+4. `app.py` é a interface (conversa, triagem e fontes).
+
+## Status dos 6 passos
+
+| # | Passo | Status |
+|---|-------|--------|
+| 1 | Documentação do agente | ✅ Documentado (`docs/01-documentacao-agente.md`) |
+| 2 | Base de conhecimento | ✅ Documentado (5 arquivos de dados + `docs/02-base-conhecimento.md`) |
+| 3 | Prompts | ✅ v0.3, com duas rodadas de testes adversariais (`docs/resultados-testes-v0.1.md` e `v0.2.md`) |
+| 4 | Aplicação funcional | ✅ App em Streamlit (`app.py`, `src/`) com triagem em Python e modo demonstração. A conversa dentro do app com chave de API foi testada só com modelo simulado |
+| 5 | Avaliação e métricas | 📝 Testes estruturados feitos; falta o feedback de 3 a 5 pessoas (`docs/04-metricas.md`) |
+| 6 | Pitch | 📝 Roteiro pronto; falta gravar e colar o link (`docs/05-pitch.md`) |
+
+## Decisões de projeto e a base de cada uma
+
+| Decisão | Base | Fonte |
+|---------|------|-------|
+| Eficiência da reação entre **90% e 110%** | Faixa amplamente recomendada por guias e fabricantes | [3], [4], [8] |
+| **R² da curva padrão** acima de ~0,98 | Linearidade da curva padrão | [3], [8] |
+| Curva de melting com **pico único** (dímeros fundem em temperatura mais baixa) | Verificação de especificidade | [2], [4], [9] |
+| **NTC sempre presente**; qualquer amplificação gera alerta | Controle de contaminação | [2], [3] |
+| **Mínimo de 2 genes de referência** validados e estáveis | Normalização confiável | [4], [5] |
+| **Réplicas concordantes:** em triplicata, se 2 de 3 concordam e a terceira é discrepante, usar as duas (informativo). Sem concordância, não há resultado confiável | Fluxograma de tratamento de réplicas. **Regra prática**, ajustável à realidade do laboratório. O artigo trata de miRNA circulante | [11] |
+| Reportar **réplicas técnicas e biológicas separadas**, e **eficiência e R²** junto com a expressão | Checklist de relato do MIQE | [10] |
+| **Variação entre réplicas técnicas:** DP padrão sugerido de **0,2** e diferença máxima de **0,5 Cq** (Cq médio até ~28), ambos ajustáveis | Não há valor único universal. O 0,5 é uma **regra prática** citada no artigo [11] (atribuída a Nolan et al., 2006), com faixa maior para Cq alto e eficiência baixa. Cada laboratório pode adotar outro critério | [5], [6], [11] |
+| Sem **Ct de corte para o NTC** na base | Não foi encontrado valor confiável; o agente apenas sinaliza amplificação | n/a |
+| Uso do termo **Cq** (com "Ct" explicado ao iniciante) | O MIQE padroniza "Cq" | [6], [7] |
+| Limites **configuráveis** em `boas_praticas.json`, com fonte em cada regra | Cada alerta precisa ser rastreável | Decisão de projeto |
+| **Protocolo do experimento > protocolo do laboratório > literatura** na escolha do limite | Cada laboratório e experimento pode usar critérios diferentes. A Bertha informa a origem do limite em cada alerta | Decisão de projeto |
+
+> Os limites numéricos são **valores de referência de literatura** e variam entre laboratórios. Várias regras, como as de réplicas e de estabilidade do gene de referência, são **regras práticas** e não normas, e podem ser alteradas para a realidade do laboratório ou do experimento por meio do protocolo cadastrado no perfil. Antes de qualquer uso real, devem ser confirmadas no protocolo do próprio laboratório.
+
+## Fontes
+
+1. Bustin SA et al. **The MIQE Guidelines** (2009), *Clinical Chemistry* 55(4):611-622. [Texto](https://pubmed.ncbi.nlm.nih.gov/19246619/)
+2. New England Biolabs (NEB). **FAQ: Why do I see amplification curves in my NTC samples?** [Página](https://www.neb.com/en/faqs/why-do-i-see-amplification-curves-in-my-ntc-samples)
+3. **The Ultimate qPCR Assay Design Guide** (Lafayette College). [PDF](https://biology.lafayette.edu/wp-content/uploads/sites/77/2021/11/The-Ultimate-qPCR-Assay-Design-Guide.pdf)
+4. Bio-Rad. **qPCR: validação de primers, melt curve e genes de referência**. [PDF](https://www.bio-rad.com/sites/default/files/2022-04/qPCR-article-figures-2-sided.pdf)
+5. Barrick Lab. **Reference Gene qPCR**. [Página](https://barricklab.org/twiki/bin/view/Lab/RefGeneqPCR)
+6. Bitesize Bio. **qPCR data analysis**. [Artigo](https://bitesizebio.com/87931/qpcr-analysis/)
+7. Bustin SA et al. **MIQE 2.0: Revision of the MIQE Guidelines** (2025), *Clinical Chemistry* 71(6):634-651. [PDF](https://pure.amsterdamumc.nl/ws/files/172243169/Miqe-20.pdf)
+8. Descritores da curva padrão, *JoVE* (2016). [Tabela](https://pmc.ncbi.nlm.nih.gov/articles/PMC4927785/table/d36e1070)
+9. abm. **Tips for successful PCR and troubleshooting PCR/qPCR**. [Página](https://info.abmgood.com/polymerase-chain-reaction-pcr-qpcr-troubleshooting)
+10. CASRAI. **MIQE guidelines: qPCR reporting checklist**. [Página](https://casrai.org/guides/miqe-guidelines-qpcr-reporting-checklist)
+11. de Ronde MWJ, Ruijter JM, Lanfear D, et al. **Practical data handling pipeline improves performance of qPCR-based circulating miRNA measurements**. *RNA* 2017;23(5):811-821. [Artigo](https://pmc.ncbi.nlm.nih.gov/articles/PMC5393188). Contexto: miRNA circulante, com pouco molde. A lógica de réplicas é geral, mas os valores da Tabela 1 vêm de um modelo para baixa quantidade de molde.
+
+## Tecnologias previstas
+
+Python (pandas) para triagem, Streamlit para a interface e um LLM via API para interpretação e explicação.
+
+## Créditos
+
+Desafio proposto pela [DIO](https://github.com/digitalinnovationone/dio-lab-bia-do-futuro). Adaptação e projeto de autoria própria, com apoio do Claude como parceiro de estudo.
