@@ -104,4 +104,6 @@ Python (pandas) para triagem, Streamlit para a interface e um LLM via API para i
 
 ## Créditos
 
-Desafio proposto pela [DIO](https://github.com/digitalinnovationone/dio-lab-bia-do-futuro). Adaptação e projeto de autoria própria, com apoio do Claude como parceiro de estudo.
+Desafio proposto pela [DIO](https://github.com/digitalinnovationone/dio-lab-bia-do-futuro).
+
+**Autoria e uso de IA:** a ideia do projeto, a adaptação para a biomedicina, o nome Bertha, a hierarquia de limites (protocolo do experimento > protocolo do laboratório > literatura), a decisão de marcar as "regras práticas" como ajustáveis, a conferência das fontes e a execução dos testes adversariais no Gemini e no ChatGPT são minhas. Usei o **Claude (Anthropic)** como assistente de estudo e de produção: rascunhos da documentação, dos dados fictícios e do prompt, o código em Python/Streamlit, a análise dos resultados dos testes e o rascunho do roteiro do pitch, que revisei e adaptei.
