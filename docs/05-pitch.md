@@ -8,7 +8,7 @@
 
 ### 1. O Problema (30 seg)
 
-"Oi, eu sou **[seu nome]**, biomédica. Na faculdade eu trabalhei com qPCR e com cultivo de *Streptomyces*, e lembro bem da primeira corrida sozinha: uma planilha de Cq e nenhuma certeza de que dava para confiar nela. Controle sem molde que amplificou, réplicas que não batem, gene de referência instável. Quem está começando muitas vezes só descobre o problema depois de semanas de trabalho, e o orientador nem sempre está por perto."
+"Oi, eu sou **Talitha**, biomédica. Na faculdade eu trabalhei com qPCR e com cultivo de *Streptomyces*, e lembro bem da primeira corrida sozinha: uma planilha de Cq e nenhuma certeza de que dava para confiar nela. Controle sem molde que amplificou, réplicas que não batem, gene de referência instável. Quem está começando muitas vezes só descobre o problema depois de semanas de trabalho, e o orientador nem sempre está por perto."
 
 ### 2. A Solução (1 min)
 
